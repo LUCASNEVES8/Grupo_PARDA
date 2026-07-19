@@ -26,52 +26,53 @@ body {
 
 /* Header */
 .header {
-    padding: 4rem 2rem 2rem;
+    padding: 3rem 1rem 1.5rem; /* Reduzido padding padrão para mobile */
     text-align: center;
     background-color: var(--color-cream);
 }
 
 .brand-logo {
     font-family: var(--font-serif);
-    font-size: 3rem;
-    letter-spacing: 0.3rem;
+    font-size: 2.25rem; /* Ajustado tamanho base para mobile */
+    letter-spacing: 0.2rem;
     color: var(--color-black);
     font-weight: 600;
 }
 
 .brand-subtitle {
-    font-size: 0.75rem;
-    letter-spacing: 0.5rem;
+    font-size: 0.65rem; /* Ajustado tamanho base para mobile */
+    letter-spacing: 0.3rem;
     text-transform: uppercase;
     color: var(--color-maroon);
-    margin-top: -0.5rem;
-    padding-left: 0.5rem;
+    margin-top: -0.25rem;
+    padding-left: 0.3rem;
 }
 
 /* Container */
 .container {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 1.25rem; /* Padding menor em telas pequenas */
 }
 
 /* Manifesto */
 .manifesto {
     text-align: center;
     max-width: 700px;
-    margin: 0 auto 5rem;
+    margin: 0 auto 3rem;
 }
 
 .manifesto h1 {
     font-family: var(--font-serif);
-    font-size: 2.25rem;
+    font-size: 1.75rem; /* Ajustado tamanho base para mobile */
     color: var(--color-black);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     font-weight: 400;
 }
 
 .manifesto p {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--color-maroon);
     font-weight: 300;
 }
@@ -79,15 +80,16 @@ body {
 /* Brands Grid */
 .brands-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2.5rem;
-    margin-bottom: 5rem;
+    /* auto-fit e minmax garantem que os cards quebrem de linha sozinhos no celular */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
 }
 
 .brand-card {
     background-color: #FFFFFF;
     border: 1px solid var(--color-beige);
-    padding: 3rem 2rem;
+    padding: 2.5rem 1.5rem;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     display: flex;
     align-items: center;
@@ -102,14 +104,14 @@ body {
 
 .card-content h2 {
     font-family: var(--font-serif);
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     color: var(--color-black);
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
     letter-spacing: 0.1rem;
 }
 
 .card-content p {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: var(--color-text);
     font-weight: 300;
 }
@@ -117,10 +119,10 @@ body {
 /* Footer */
 .footer {
     text-align: center;
-    padding: 3rem 2rem;
+    padding: 2.5rem 1.25rem;
     background-color: var(--color-black);
     color: var(--color-beige);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     letter-spacing: 0.05rem;
 }
 
@@ -128,15 +130,15 @@ body {
 .admin-section {
     background: #FFFFFF;
     border: 1px solid var(--color-beige);
-    padding: 2.5rem;
-    margin-bottom: 3rem;
+    padding: 1.5rem; /* Menor em dispositivos móveis */
+    margin-bottom: 2rem;
 }
 
 .section-title {
     font-family: var(--font-serif);
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     color: var(--color-black);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     border-bottom: 1px solid var(--color-beige);
     padding-bottom: 0.5rem;
 }
@@ -149,13 +151,13 @@ body {
 
 .form-row {
     display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
+    flex-direction: column; /* Inputs empilham no celular por padrão */
+    gap: 1.25rem;
 }
 
 .form-row .form-group {
     flex: 1;
-    min-width: 150px;
+    width: 100%;
 }
 
 .form-group {
@@ -165,7 +167,7 @@ body {
 }
 
 .form-group label {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.05rem;
     color: var(--color-maroon);
@@ -181,6 +183,7 @@ body {
     font-size: 1rem;
     outline: none;
     transition: border-color 0.2s;
+    width: 100%;
 }
 
 .parda-form input:focus, .parda-form select:focus {
@@ -199,26 +202,32 @@ body {
     cursor: pointer;
     transition: background-color 0.2s;
     margin-top: 1rem;
+    width: 100%;
 }
 
 .parda-button:hover {
     background-color: var(--color-maroon);
 }
 
-/* Tabelas Sofisticadas */
+/* Tabelas Sofisticadas e Responsivas */
 .table-wrapper {
-    overflow-x: auto;
+    width: 100%;
+    overflow-x: auto; /* Permite scroll horizontal na tabela se ela não couber no celular */
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--color-cream);
+    margin-top: 1rem;
 }
 
 .parda-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    white-space: nowrap; /* Impede que o texto quebre linha dentro da tabela no mobile */
 }
 
 .parda-table th, .parda-table td {
-    padding: 1rem;
+    padding: 0.85rem;
     border-bottom: 1px solid var(--color-cream);
 }
 
@@ -227,7 +236,7 @@ body {
     color: var(--color-maroon);
     font-weight: 500;
     text-transform: uppercase;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     letter-spacing: 0.05rem;
 }
 
@@ -267,4 +276,59 @@ body {
 .btn-delete:hover {
     text-decoration: underline;
     color: #ff0000;
+}
+
+
+/* ==========================================================================
+   MEDIA QUERIES - Ajustes finos para Telas Maiores (Desktop / Tablet)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .header {
+        padding: 4rem 2rem 2rem;
+    }
+
+    .brand-logo {
+        font-size: 3rem;
+        letter-spacing: 0.3rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 0.5rem;
+        margin-top: -0.5rem;
+        padding-left: 0.5rem;
+    }
+
+    .container {
+        padding: 2rem;
+    }
+
+    .manifesto {
+        margin: 0 auto 5rem;
+    }
+
+    .manifesto h1 {
+        font-size: 2.25rem;
+    }
+
+    .brands-grid {
+        gap: 2.5rem;
+        margin-bottom: 5rem;
+    }
+
+    .admin-section {
+        padding: 2.5rem;
+    }
+
+    /* No desktop, os inputs voltam a ficar lado a lado */
+    .form-row {
+        flex-direction: row; 
+        gap: 1.5rem;
+    }
+
+    .parda-button {
+        width: auto; /* Botão não precisa ocupar a tela inteira no desktop */
+        padding: 1rem 3rem;
+        align-self: flex-start; /* Alinha o botão à esquerda */
+    }
 }
