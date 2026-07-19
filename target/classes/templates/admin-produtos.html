@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARDÁ | Painel Administrativo de Produtos</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <span class="brand-logo">PARDÁ</span>
+            <p class="brand-subtitle">ADMINISTRAÇÃO</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Formulário de Cadastro -->
+        <section class="admin-section">
+            <h2 class="section-title">Cadastrar Novo Produto</h2>
+            
+            <form th:action="@{/admin/produtos/salvar}" th:object="${newProduct}" method="POST" class="parda-form">
+                <div class="form-group">
+                    <label for="name">Nome da Peça</label>
+                    <input type="text" id="name" th:field="*{name}" placeholder="Ex: T-Shirt Essência 01" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="brand">Marca do Grupo</label>
+                        <select id="brand" th:field="*{brand}">
+                            <option value="PARDÁ">PARDÁ (Feminina)</option>
+                            <option value="PARDÁ CRIA">PARDÁ CRIA (Infantil)</option>
+                            <option value="PARDÁ GALA">PARDÁ GALA</option>
+                            <option value="UMAMA">UMAMA (Maternidade)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="line">Linha / Coleção</label>
+                        <input type="text" id="line" th:field="*{line}" placeholder="Ex: Linha Terra">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="color">Cor</label>
+                        <input type="text" id="color" th:field="*{color}" placeholder="Ex: Terracota">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="size">Tamanho</label>
+                        <input type="text" id="size" th:field="*{size}" placeholder="Ex: M, GG">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Preço (R$)</label>
+                        <input type="number" step="0.01" id="price" th:field="*{price}" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="parda-button">Salvar Peça no Catálogo</button>
+            </form>
+        </section>
+
+        <!-- Tabela Listando Produtos -->
+        <section class="admin-section table-section">
+            <h2 class="section-title">Peças no Catálogo Atual</h2>
+            <div class="table-wrapper">
+                <table class="parda-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Segmento</th>
+                            <th>Coleção</th>
+                            <th>Cor</th>
+                            <th>Tam.</th>
+                            <th>Preço</th>
+                            <th>Ações</th> <!-- Nova Coluna -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="product : ${products}">
+                            <td th:text="${product.id}">1</td>
+                            <td th:text="${product.name}" class="text-bold">Nome</td>
+                            <td th:text="${product.brand}">PARDÁ</td>
+                            <td th:text="${product.line}">Terra</td>
+                            <td th:text="${product.color}">Argila</td>
+                            <td th:text="${product.size}">G</td>
+                            <td th:text="'R$ ' + ${#numbers.formatDecimal(product.price, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                        <td>
+                            <!-- Link Dinâmico para Exclusão -->
+                            <a th:href="@{/admin/produtos/deletar/{id}(id=${product.id})}" class="btn-delete">Excluir</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        
+        <div class="back-link-container">
+            <a href="/" class="back-link">← Voltar para a Página Inicial</a>
+        </div>
+    </main>
+
+</body>
+</html>

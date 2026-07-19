@@ -123,3 +123,148 @@ body {
     font-size: 0.85rem;
     letter-spacing: 0.05rem;
 }
+
+/* Estilos Específicos do Painel Admin e Cadastro */
+.admin-section {
+    background: #FFFFFF;
+    border: 1px solid var(--color-beige);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    color: var(--color-black);
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-beige);
+    padding-bottom: 0.5rem;
+}
+
+.parda-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--color-maroon);
+    font-weight: 500;
+}
+
+.parda-form input, .parda-form select {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-beige);
+    background-color: var(--color-cream);
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.parda-form input:focus, .parda-form select:focus {
+    border-color: var(--color-maroon);
+}
+
+.parda-button {
+    background-color: var(--color-black);
+    color: var(--color-cream);
+    padding: 1rem;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 1rem;
+}
+
+.parda-button:hover {
+    background-color: var(--color-maroon);
+}
+
+/* Tabelas Sofisticadas */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.parda-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.parda-table th, .parda-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-cream);
+}
+
+.parda-table th {
+    background-color: var(--color-cream);
+    color: var(--color-maroon);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05rem;
+}
+
+.parda-table tr:hover {
+    background-color: var(--color-cream);
+}
+
+.text-bold {
+    font-weight: 500;
+    color: var(--color-black);
+}
+
+.back-link-container {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.back-link {
+    color: var(--color-maroon);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.btn-delete {
+    color: #A34A42;
+    text-decoration: none;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.05rem;
+}
+
+.btn-delete:hover {
+    text-decoration: underline;
+    color: #ff0000;
+}
