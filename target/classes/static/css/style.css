@@ -1,0 +1,125 @@
+/* Custom CSS Variables baseadas na identidade visual da PARDÁ */
+:root {
+    --color-black: #111111;
+    --color-maroon: #4A2E2B;
+    --color-beige: #D9C3B0;
+    --color-cream: #F9F6F0;
+    --color-text: #2D2D2D;
+    
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-cream);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+    background-color: var(--color-cream);
+}
+
+.brand-logo {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    letter-spacing: 0.3rem;
+    color: var(--color-black);
+    font-weight: 600;
+}
+
+.brand-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.5rem;
+    text-transform: uppercase;
+    color: var(--color-maroon);
+    margin-top: -0.5rem;
+    padding-left: 0.5rem;
+}
+
+/* Container */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Manifesto */
+.manifesto {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 5rem;
+}
+
+.manifesto h1 {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    color: var(--color-black);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.manifesto p {
+    font-size: 1.1rem;
+    color: var(--color-maroon);
+    font-weight: 300;
+}
+
+/* Brands Grid */
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 5rem;
+}
+
+.brand-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-beige);
+    padding: 3rem 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.brand-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(74, 46, 43, 0.05);
+}
+
+.card-content h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--color-black);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1rem;
+}
+
+.card-content p {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    font-weight: 300;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    background-color: var(--color-black);
+    color: var(--color-beige);
+    font-size: 0.85rem;
+    letter-spacing: 0.05rem;
+}
